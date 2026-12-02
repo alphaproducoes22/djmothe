@@ -143,6 +143,17 @@
   .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--blue2);transition:transform .2s}
   .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
   .faq details p{margin:0 0 20px;color:var(--mut);line-height:1.65}
+  .aldeia{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .aldeia-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .aldeia-fotos figure{margin:0;border-radius:20px;overflow:hidden;background:#0b1020;border:1px solid var(--line);cursor:zoom-in}
+  .aldeia-fotos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .aldeia-fotos figure:hover img{transform:scale(1.04)}
+  .aldeia-fotos .big{grid-column:1/-1;aspect-ratio:16/11}
+  .aldeia-fotos .alt{aspect-ratio:3/4}
+  .aldeia h2{font-size:clamp(2rem,4.6vw,3.3rem);margin:16px 0 22px;text-transform:uppercase}
+  .aldeia p{color:var(--mut);margin-bottom:16px;font-size:1.05rem;max-width:500px}
+  .aldeia .tag-ms{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.82rem;color:var(--ice);font-weight:600}
+  @media(max-width:900px){.aldeia{grid-template-columns:1fr;gap:30px}}
   .redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.redes .ig{margin-top:0}
   .foot a{color:inherit;text-decoration:none}.foot a:hover{text-decoration:underline}
 
@@ -476,6 +487,25 @@
       <p>Em 2012, sentiu o chamado para voltar a tocar, mas com um propósito: dedicar-se exclusivamente à música cristã. Desde então, tem se destacado e crescido no meio, levando a mensagem do Evangelho e exaltando o nome de Jesus por meio da música.</p>
       <p>Natural de Campos-RJ, Mothe congrega na Igreja Batista em São Joaquim desde a sua conversão, é casado com Mikaela, pai do Jeff e se formou bacharel em Teologia no Seminário Adorart em 2021.</p>
       <div class="redes"><a class="ig" href="https://www.instagram.com/djmothe_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@djmothe_</a><a class="ig" href="https://www.youtube.com/@djmotheoficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>YouTube</a><a class="ig" href="https://open.spotify.com/artist/1orEckkRnhCmDNClr5f5Fg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1DB954"/><path d="M7 9.5c3.5-1 7.5-.7 10.5 1M7.6 12.6c3-.8 6.2-.5 8.8.9M8.2 15.5c2.4-.6 4.8-.4 6.9.7" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Spotify</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALDEIA -->
+<section>
+  <div class="wrap aldeia">
+    <div class="rv">
+      <div class="label">Missão</div>
+      <h2 class="disp">Aldeia <span class="grad">Córrego do Meio</span></h2>
+      <div class="stats"><div><b class="grad">2021</b><span>primeiro convite</span></div><div><b class="grad">2022</b><span>de volta à aldeia</span></div></div>
+      <p>Em 2021 e em 2022, o DJ Mothé recebeu o convite para tocar na <b style="color:var(--txt)">Aldeia Córrego do Meio</b>, do povo Terena, em Sidrolândia, no Mato Grosso do Sul, conhecida como a <b style="color:var(--txt)">primeira aldeia indígena evangelizada do Brasil</b>.</p>
+      <p>Foi uma experiência marcante: celebrar ao lado da comunidade e ver a música cristã alcançando gente de todos os lugares, culturas e idades.</p>
+      <span class="tag-ms">📍 Sidrolândia · Mato Grosso do Sul</span>
+    </div>
+    <div class="aldeia-fotos rv d1">
+      <figure class="big"><img src="img/aldeia-terena.jpg" alt="DJ Mothé com a comunidade Terena na Aldeia Córrego do Meio" style="object-position:50% 30%" loading="lazy"></figure>
+      <figure class="alt"><img src="img/aldeia-dj.jpg" alt="DJ Mothé tocando de cocar na Aldeia Córrego do Meio" style="object-position:50% 25%" loading="lazy"></figure>
+      <figure class="alt"><img src="img/aldeia-cocar.jpg" alt="DJ Mothé de cocar e colar de penas na aldeia" style="object-position:50% 35%" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -992,7 +1022,7 @@
   // galeria: ampliar foto
   (function(){
     var lb=document.getElementById('lb'),im=lb.querySelector('img');
-    document.querySelectorAll('.gal figure').forEach(function(f){
+    document.querySelectorAll('.gal figure, .aldeia-fotos figure').forEach(function(f){
       f.addEventListener('click',function(){var i=f.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('on')});
     });
     lb.addEventListener('click',function(){lb.classList.remove('on')});
