@@ -217,6 +217,12 @@
   .fm-box .label{margin-bottom:10px}
   .fm-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:1.4rem;cursor:pointer;line-height:1}
   #fm-fields{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .opc{display:flex;gap:10px;margin-top:2px}
+  .opc-b{flex:1;padding:14px 10px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--txt);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .opc-b:hover{border-color:var(--blue2)}
+  .opc-b.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .fld.err .opc-b{border-color:#ff6b6b}
+  .fld[hidden]{display:none!important}
   .fld{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
   .fld.half{flex:1 1 calc(50% - 6px);min-width:140px}
   .fld span{font-size:.78rem;font-weight:700;color:#aeb8d2;letter-spacing:.02em}
@@ -384,7 +390,7 @@
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <span class="lbl" id="mus-lbl">Tocar música<small>Crente Também se Diverte</small></span>
 </button>
-      <button type="button" data-form="social" class="btn btn-line">Pedir orçamento</button>
+      <button type="button" data-form="escolher" class="btn btn-line">Pedir orçamento</button>
     </div>
   </div>
 </nav>
@@ -402,7 +408,7 @@
     <p class="slogan rv d1">O melhor DJ gospel no seu evento!</p>
     <div class="ola rv d1" id="ola" hidden></div>
     <div class="ctas rv d2">
-      <button type="button" data-form="social" class="btn btn-blue">Pedir orçamento</button>
+      <button type="button" data-form="escolher" class="btn btn-blue">Pedir orçamento</button>
       <a data-pick="Olá! Vi o site do DJ Mothé e quero tirar algumas dúvidas sobre o meu evento." class="btn btn-line" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>WhatsApp</a>
     </div>
   </div>
@@ -647,7 +653,7 @@
     <h2 class="disp rv">Bora fazer a <span class="grad">sua festa?</span></h2>
     <p class="rv">Peça o seu orçamento ou chame a gente para tirar qualquer dúvida.</p>
     <div class="row rv">
-      <button type="button" data-form="social" class="btn btn-blue">Pedir orçamento</button>
+      <button type="button" data-form="escolher" class="btn btn-blue">Pedir orçamento</button>
       <a data-pick="Olá! Vi o site do DJ Mothé e quero tirar algumas dúvidas sobre o meu evento." class="btn btn-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Falar no WhatsApp</a>
     </div>
     <div class="partners rv">
@@ -832,7 +838,9 @@
       {id:"cidade", rot:"Cidade", tipo:"text", obr:1, meia:1},
       {id:"local", rot:"Local (salão)", tipo:"text", meia:1},
       {id:"convidados", rot:"Nº de convidados", tipo:"number"},
-      {id:"robo", rot:"Quer o Robozão de LED?", tipo:"select", ops:["Sim, quero","Quero saber mais","Não, obrigado"]}
+      {id:"robo", rot:"Quer o Robozão de LED?", tipo:"select", ops:["Sim, quero","Quero saber mais","Não, obrigado"]},
+      {id:"som", rot:"Precisa de som?", tipo:"opcoes", ops:["Sim","Não"], obr:1},
+      {id:"ambiente", rot:"O local é aberto ou fechado?", tipo:"opcoes", ops:["Aberto","Fechado"], obr:1, se:["som","Sim"]}
     ]},
     prefeitura:{titulo:"Evento de prefeitura", campos:[
       {id:"responsavel", rot:"Nome do responsável", tipo:"text", obr:1, meia:1},
@@ -858,13 +866,17 @@
     document.getElementById('fm-k').textContent=TIPOS[tipo].titulo;
     campos.innerHTML = TIPOS[tipo].campos.map(function(c){
       var inp;
-      if(c.tipo==='select'){
+      if(c.tipo==='opcoes'){
+        inp='<input type="hidden" name="'+c.id+'"'+(c.obr&&!c.se?' required':'')+'><div class="opc">'+
+          c.ops.map(function(o){return '<button type="button" class="opc-b" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div>';
+      } else if(c.tipo==='select'){
         inp='<select name="'+c.id+'"'+(c.obr?' required':'')+'>'+(c.id==='robos'?'':'<option value="">Escolha…</option>')+
           c.ops.map(function(o,i){var v=c.vals?c.vals[i]:o;return '<option value="'+esc(v)+'">'+esc(o)+'</option>'}).join('')+'</select>';
       } else {
         inp='<input name="'+c.id+'" type="'+c.tipo+'"'+(c.obr?' required':'')+(c.tipo==='number'?' min="0" inputmode="numeric"':'')+(c.tipo==='tel'?' inputmode="tel" placeholder="(21) 99999-9999" autocomplete="tel"':'')+'>';
       }
-      return '<label class="fld'+(c.meia?' half':'')+'"><span>'+c.rot+(c.obr?' *':'')+'</span>'+inp+'</label>';
+      var tag=c.tipo==='opcoes'?'div':'label';
+      return '<'+tag+' class="fld'+(c.meia?' half':'')+'"'+(c.se?' data-se="'+c.se[0]+'|'+esc(c.se[1])+'" data-obr="'+(c.obr?1:0)+'" hidden':'')+'><span>'+c.rot+(c.obr?' *':'')+'</span>'+inp+'</'+tag+'>';
     }).join('');
     document.getElementById('fm-total').innerHTML='<span>Valores sob consulta, informados no WhatsApp.</span>';
     if(tipo==='social' && form.elements.robo && pre.robo) form.elements.robo.value='Sim, quero';
@@ -882,7 +894,7 @@
     form.querySelectorAll('[required]').forEach(function(el){
       var vazio=!String(el.value).trim(); el.closest('.fld').classList.toggle('err',vazio); if(vazio)ok=false;
     });
-    if(!ok){var p=form.querySelector('.err input,.err select'); if(p)p.focus(); return}
+    if(!ok){var p=form.querySelector('.err select,.err input:not([type=hidden]),.err .opc-b'); if(p)p.focus(); return}
     var d={}; TIPOS[tipoAtual].campos.forEach(function(c){d[c.id]=(form.elements[c.id].value||"").trim()});
     var L=[], t=TIPOS[tipoAtual].titulo;
     L.push("Olá! Vim pelo site do DJ Mothé e quero um orçamento.");
@@ -902,6 +914,20 @@
     fm.querySelector('.fm-box').scrollTop=0;
   });
   form.addEventListener('input',function(e){var f=e.target.closest('.fld'); if(f)f.classList.remove('err')});
+  // perguntas de múltipla escolha (ex.: "Precisa de som?") e perguntas que só aparecem conforme a resposta
+  function condicionais(){
+    form.querySelectorAll('[data-se]').forEach(function(f){
+      var r=f.getAttribute('data-se').split('|'), alvo=form.elements[r[0]], mostra=!!alvo && alvo.value===r[1];
+      var inp=f.querySelector('input,select'); f.hidden=!mostra;
+      if(mostra){ if(f.getAttribute('data-obr')==='1') inp.setAttribute('required',''); }
+      else { inp.removeAttribute('required'); inp.value=''; f.classList.remove('err'); f.querySelectorAll('.opc-b').forEach(function(b){b.classList.remove('on')}); }
+    });
+  }
+  form.addEventListener('click',function(e){
+    var b=e.target.closest('.opc-b'); if(!b) return;
+    var f=b.closest('.fld'); f.querySelectorAll('.opc-b').forEach(function(x){x.classList.toggle('on',x===b)});
+    f.querySelector('input[type=hidden]').value=b.getAttribute('data-v'); f.classList.remove('err'); condicionais();
+  });
   document.getElementById('fm-back').addEventListener('click',function(){document.getElementById('fm-1').hidden=false;document.getElementById('fm-2').hidden=true});
   var pedidoAtual=null;
   document.getElementById('fm-go').addEventListener('click',function(){
@@ -916,7 +942,9 @@
     var b=e.target.closest('[data-form]');
     if(b){
       e.preventDefault();
-      abreForm(b.getAttribute('data-form'), b.getAttribute('data-robo')?{robo:1}:{});
+      var t=b.getAttribute('data-form');
+      if(t==='escolher'){ fm.classList.remove('on'); sheet.classList.add('on'); return; }
+      abreForm(t, b.getAttribute('data-robo')?{robo:1}:{});
       return;
     }
     var pk=e.target.closest('[data-pick]');
