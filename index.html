@@ -69,6 +69,12 @@
   .nav.solid{background:rgba(5,7,15,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
   .nav img{height:26px;width:auto}
+  .nav-logos{display:flex;align-items:center;gap:14px}
+  .nav-sep{width:1px;height:26px;background:rgba(255,255,255,.22)}
+  .nav .nav-alpha img{height:34px;transition:transform .2s,opacity .2s}
+  .nav .nav-alpha:hover img{transform:scale(1.05);opacity:.9}
+  @media(max-width:520px){.nav-logos{gap:8px}.nav .nav-alpha img{height:26px}.nav img{height:19px}.nav-sep{height:20px}
+    .nav-r{gap:6px}.nav .mus{padding:4px}.nav .mus .eq{display:none}.nav .nav-r .btn{padding:9px 12px;font-size:.74rem}}
   .nav .btn{padding:10px 18px;font-size:.85rem}
 
   /* HERO */
@@ -383,7 +389,11 @@
 
 <nav class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" aria-label="Início"><img src="img/logo.png" alt="DJ Mothé"></a>
+    <div class="nav-logos">
+      <a href="#top" aria-label="Início"><img src="img/logo.png" alt="DJ Mothé"></a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="https://www.instagram.com/alphaproducoes__/" target="_blank" rel="noopener" aria-label="Instagram da Alpha Produções" class="nav-alpha"><img src="img/alpha.png" alt="Alpha Produções"></a>
+    </div>
     <div class="nav-r">
       <button type="button" class="mus" id="mus" aria-label="Tocar música">
   <span class="disc"><svg id="mus-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
@@ -732,7 +742,7 @@
   // ===== De onde veio o cliente (?origem=instagram | whatsapp | indicacao) =====
   var ORIGEM = (function(){
     var v = "";
-    try { v = new URLSearchParams(location.search).get("origem") || location.hash.replace("#",""); } catch(e){}
+    try { var q=new URLSearchParams(location.search); v = q.get("origem") || ({ig:"instagram",instagram:"instagram",whatsapp:"whatsapp",wa:"whatsapp"}[(q.get("utm_source")||"").toLowerCase()]) || location.hash.replace("#",""); } catch(e){}
     var mapa = {instagram:"Instagram", whatsapp:"WhatsApp", indicacao:"Indicação"};
     return mapa[(v||"").toLowerCase()] || "";
   })();
